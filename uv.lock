@@ -1,0 +1,23 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "assemblyline"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "python-snap7" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "python-snap7", specifier = ">=3.0.0" }]
+
+[[package]]
+name = "python-snap7"
+version = "3.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/1a/89e8057b11f8537ccb92bbe0c42cd94069cb79571a0073355942063c3bd9/python_snap7-3.0.0.tar.gz", hash = "sha256:035807be8464cb15ad6833abf69d003d91e816ef690351dafef12448867d5c69", size = 110338, upload-time = "2026-03-18T09:03:45.584Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/e4/d5b65c8fe8a0a9f449f9ea41593d839f2b139ba2ae6db6e25e51f1e690fb/python_snap7-3.0.0-py3-none-any.whl", hash = "sha256:309d2c9cc217cc5b626394d971bfd92e2fc61b42d12c0857f65e3fa1c800ae9b", size = 85371, upload-time = "2026-03-18T09:03:43.934Z" },
+]
