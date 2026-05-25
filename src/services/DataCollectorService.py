@@ -1,20 +1,26 @@
-from src.interfaces.IDatabaseRepository import IDatabaseRepository
-from src.interfaces.IPlcClient import IPlcClient
-from src.Models.PlcModel import Tag, TagValue
-from src.util.tagFactory import get_configured_tags
-from typing import List
-import logging
 import time
+import logging
+from datetime import datetime
+from typing import List
 
+from src.interfaces.IPlcClient import IPlcClient
+from src.interfaces.IDatabaseRepository import IDatabaseRepository
+from src.interfaces.IMessageBroker import IMessageBroker
+from src.Models.PlcModel import Tag, TagValue
 
 class DataCollectorService:
     """
-    Orquestrador responsável pelo loop de coleta.
-    Recebe suas dependências via Injeção de Dependência (DI).
+    Orquestrador responsável pelo loop de coleta (Leitura).
+    Agora ele salva no banco E publica no Redis.
     """
-    def __init__(self, plc_client: IPlcClient, repository: IDatabaseRepository, tags: List[Tag]):
+    def __init__(self, 
+                 plc_client: IPlcClient, 
+                 repository: IDatabaseRepository, 
+                 broker: IMessageBroker,
+                 tags: List[Tag]):
         self.plc_client = plc_client
         self.repository = repository
+        self.broker = broker
         self.tags = tags
         self.running = False
         self._logger = logging.getLogger("DataCollector")
@@ -22,22 +28,17 @@ class DataCollectorService:
     def start(self, interval: float):
         self.repository.initialize()
         
-        if not self.plc_client.connect():
-            self._logger.error("Falha ao iniciar. PLC inacessível.")
+        if not self.plc_client.connect() or not self.broker.connect():
+            self._logger.error("Falha ao iniciar dependências. Abortando.")
             return
 
         self.running = True
         self._logger.info(f"Coletor iniciado. Lendo {len(self.tags)} tags a cada {interval}s.")
         
-        contador_ciclos = 0
         try:
             while self.running:
                 inicio_ciclo = time.time()
-                sucessos = self._run_collection_cycle()
-                
-                contador_ciclos += 1
-                if contador_ciclos % 10 == 0:
-                    self._logger.info(f"Status do Ciclo: {sucessos}/{len(self.tags)} tags lidas com sucesso.")
+                self._run_collection_cycle()
                 
                 tempo_decorrido = time.time() - inicio_ciclo
                 time.sleep(max(0.0, interval - tempo_decorrido))
@@ -48,15 +49,30 @@ class DataCollectorService:
 
     def _run_collection_cycle(self) -> int:
         sucessos = 0
+        telemetry_payload = {
+            "timestamp": datetime.now().isoformat(),
+            "tags": {}
+        }
+
         for tag in self.tags:
             valor = self.plc_client.read_tag(tag)
             if valor is not None:
+                # 1. Salva no payload do Redis
+                telemetry_payload["tags"][tag.nome] = valor
+                
+                # 2. Salva no banco SQLite
                 tag_value = TagValue(tag_nome=tag.nome, valor=valor, tipo=tag.tipo)
                 if self.repository.save_tag_value(tag_value):
                     sucessos += 1
+
+        # 3. Publica todos os dados coletados neste ciclo de uma vez só!
+        if telemetry_payload["tags"]:
+            self.broker.publish_data("plc:telemetry", telemetry_payload)
+
         return sucessos
 
     def stop(self):
         self.running = False
         self.plc_client.disconnect()
+        self.broker.disconnect()
         self._logger.info("Coletor finalizado com segurança.")

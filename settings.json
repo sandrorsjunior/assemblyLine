@@ -1,0 +1,16 @@
+{
+    "python.analysis.indexing": true,
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.packageIndexDepths": [
+        {
+            "name": "",
+            "depth": 4
+        }
+    ],
+    "python.analysis.supportRestructuredText": true,
+    "python.analysis.inlayHints.variableTypes": true,
+    "python.analysis.autoSearchPaths": true,
+    "python.analysis.fixAll": [
+        "source.unusedImports"
+    ]
+}
