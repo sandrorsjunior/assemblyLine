@@ -1,7 +1,11 @@
 from typing import List
+import os
 
 from src.Models.PlcModel import Tag
 from src.config import AREA_PA
+
+AREA_PA = os.getenv("AREA_PA")
+
 
 
 def get_configured_tags() -> List[Tag]:

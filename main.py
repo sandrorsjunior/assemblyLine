@@ -1,10 +1,29 @@
-from config import PLC_IP, PLC_RACK, PLC_SLOT, DB_PATH, SAMPLE_INTERVAL, logger
+import os
+
+import logging
 from src.adapter.Snap7PlcClient import Snap7PlcClient
 from src.services.DataCollectorService import DataCollectorService
 from src.utils import get_configured_tags
 from src.adapter.SQLiteRepository import SQLiteRepository
 import signal
 import sys
+
+PLC_IP = os.getenv("PLC_IP")
+PLC_RACK = int(os.getenv("PLC_RACK"))
+PLC_SLOT = int(os.getenv("PLC_SLOT"))
+DB_PATH = os.getenv("DB_PATH")
+SAMPLE_INTERVAL = float(os.getenv("SAMPLE_INTERVAL"))
+
+
+
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s [%(levelname)s] %(name)s: %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+)
+logger = logging.getLogger("PlataformaPLC")
 
 
 def main():
