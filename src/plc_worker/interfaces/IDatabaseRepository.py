@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import List
 
-from src.Models.PlcModel import TagValue
+from plc_worker.Models.PlcModel import TagValue
 
 
 class IDatabaseRepository(ABC):

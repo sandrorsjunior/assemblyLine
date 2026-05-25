@@ -1,5 +1,5 @@
-from src.services.DataCollectorService import DataCollectorService
-from src.Models.PlcModel import Tag
+from plc_worker.services.DataCollectorService import DataCollectorService
+from plc_worker.Models.PlcModel import Tag
 
 class TestDataCollectorService:
     """Suíte de testes responsável por validar a orquestração e regras de negócio."""

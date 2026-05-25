@@ -2,8 +2,8 @@ import logging
 from typing import Any, Optional
 
 import snap7
-from src.Models.PlcModel import Tag
-from src.interfaces.IPlcClient import IPlcClient
+from plc_worker.Models.PlcModel import Tag
+from plc_worker.interfaces.IPlcClient import IPlcClient
 
 class Snap7PlcClient(IPlcClient):
     """Implementação concreta da comunicação com Siemens via Snap7."""

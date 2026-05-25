@@ -1,8 +1,8 @@
 from typing import List
 import os
 
-from src.Models.PlcModel import Tag
-from src.config import AREA_PA
+from plc_worker.Models.PlcModel import Tag
+from plc_worker.config import AREA_PA
 
 AREA_PA = os.getenv("AREA_PA")
 

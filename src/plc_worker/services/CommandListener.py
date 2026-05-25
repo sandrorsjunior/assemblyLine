@@ -1,7 +1,7 @@
 import logging
 from typing import List
-from src.interfaces.IPlcClient import IPlcClient
-from src.Models.PlcModel import Tag
+from plc_worker.interfaces.IPlcClient import IPlcClient
+from plc_worker.Models.PlcModel import Tag
 
 class CommandListener:
     """Serviço responsável por traduzir mensagens Web em comandos PLC."""

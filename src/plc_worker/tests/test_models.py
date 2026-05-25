@@ -1,5 +1,5 @@
 from datetime import datetime
-from src.Models.PlcModel import TagValue
+from plc_worker.Models.PlcModel import TagValue
 
 class TestPlcModels:
     """Suíte de testes responsável por validar a lógica de Domínio/Modelos."""

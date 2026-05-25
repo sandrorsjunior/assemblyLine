@@ -2,7 +2,7 @@ import json
 import logging
 import redis
 from typing import Callable
-from src.interfaces.IMessageBroker import IMessageBroker
+from plc_worker.interfaces.IMessageBroker import IMessageBroker
 
 class RedisAdapter(IMessageBroker):
     """Implementação do Message Broker utilizando Redis."""

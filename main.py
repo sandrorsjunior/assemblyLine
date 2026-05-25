@@ -1,10 +1,10 @@
 import os
 
 import logging
-from src.adapter.Snap7PlcClient import Snap7PlcClient
-from src.services.DataCollectorService import DataCollectorService
-from src.utils import get_configured_tags
-from src.adapter.SQLiteRepository import SQLiteRepository
+from plc_worker.adapter.Snap7PlcClient import Snap7PlcClient
+from plc_worker.services.DataCollectorService import DataCollectorService
+from plc_worker.src.utils import get_configured_tags
+from plc_worker.adapter.SQLiteRepository import SQLiteRepository
 import signal
 import sys
 
