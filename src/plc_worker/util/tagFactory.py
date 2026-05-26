@@ -1,10 +1,13 @@
 from typing import List
 import os
+from dotenv import load_dotenv
 
-from plc_worker.Models.PlcModel import Tag
-from plc_worker.config import AREA_PA
+from src.plc_worker.Models.PlcModel import Tag
 
+load_dotenv()
 AREA_PA = os.getenv("AREA_PA")
+
+print(f"Área de Memória Configurada (AREA_PA): {AREA_PA}")
 
 
 

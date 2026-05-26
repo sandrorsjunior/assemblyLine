@@ -1,4 +1,4 @@
-from plc_worker.Models.PlcModel import TagValue
+from src.plc_worker.Models.PlcModel import TagValue
 
 class TestSQLiteRepository:
     """Suíte de testes responsável por validar a persistência de dados."""

@@ -7,11 +7,11 @@ import fakeredis
 # Resolve o problema de importação adicionando a raiz do projeto ao PYTHONPATH
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from plc_worker.adapter.RedisAdapter import RedisAdapter
-from plc_worker.adapter.SQLiteRepository import SQLiteRepository
-from plc_worker.interfaces.IPlcClient import IPlcClient
-from plc_worker.interfaces.IMessageBroker import IMessageBroker
-from plc_worker.Models.PlcModel import Tag
+from src.plc_worker.adapter.RedisAdapter import RedisAdapter
+from src.plc_worker.adapter.SQLiteRepository import SQLiteRepository
+from src.plc_worker.interfaces.IPlcClient import IPlcClient
+from src.plc_worker.interfaces.IMessageBroker import IMessageBroker
+from src.plc_worker.Models.PlcModel import Tag
 
 # ==========================================
 # FIXTURES GLOBAIS

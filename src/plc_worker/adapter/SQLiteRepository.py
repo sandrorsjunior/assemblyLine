@@ -2,8 +2,8 @@ import logging
 import sqlite3
 from typing import List
 
-from plc_worker.Models.PlcModel import TagValue
-from plc_worker.interfaces.IDatabaseRepository import IDatabaseRepository
+from src.plc_worker.Models.PlcModel import TagValue
+from src.plc_worker.interfaces.IDatabaseRepository import IDatabaseRepository
 
 
 class SQLiteRepository(IDatabaseRepository):

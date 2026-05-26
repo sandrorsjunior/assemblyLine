@@ -2,9 +2,9 @@ import json
 import time
 from unittest.mock import MagicMock
 
-from plc_worker.services.CommandListener import CommandListener
-from plc_worker.Models.PlcModel import Tag
-from plc_worker.interfaces.IPlcClient import IPlcClient
+from src.plc_worker.services.CommandListener import CommandListener
+from src.plc_worker.Models.PlcModel import Tag
+from src.plc_worker.interfaces.IPlcClient import IPlcClient
 
 class TestRedisAdapter:
     def test_publish_telemetry(self, redis_adapter, fake_redis_server):

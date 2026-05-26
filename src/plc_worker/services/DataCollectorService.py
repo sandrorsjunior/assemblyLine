@@ -3,10 +3,10 @@ import logging
 from datetime import datetime
 from typing import List
 
-from plc_worker.interfaces.IPlcClient import IPlcClient
-from plc_worker.interfaces.IDatabaseRepository import IDatabaseRepository
-from plc_worker.interfaces.IMessageBroker import IMessageBroker
-from plc_worker.Models.PlcModel import Tag, TagValue
+from src.plc_worker.interfaces.IPlcClient import IPlcClient
+from src.plc_worker.interfaces.IDatabaseRepository import IDatabaseRepository
+from src.plc_worker.interfaces.IMessageBroker import IMessageBroker
+from src.plc_worker.Models.PlcModel import Tag, TagValue
 
 class DataCollectorService:
     """

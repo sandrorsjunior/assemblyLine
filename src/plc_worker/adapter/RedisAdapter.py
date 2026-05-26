@@ -2,7 +2,7 @@ import json
 import logging
 import redis
 from typing import Callable
-from plc_worker.interfaces.IMessageBroker import IMessageBroker
+from src.plc_worker.interfaces.IMessageBroker import IMessageBroker
 
 class RedisAdapter(IMessageBroker):
     """Implementação do Message Broker utilizando Redis."""
@@ -51,7 +51,7 @@ class RedisAdapter(IMessageBroker):
         try:
             self.pubsub.subscribe(**{channel: message_handler})
             # Inicia uma thread em background (sleep_time define o polling)
-            self._thread = self.pubsub.run_in_thread(sleep_time=0.01)
+            self._thread = self.pubsub.run_in_thread(sleep_time=0.01, daemon=True)
             self._logger.info(f"🎧 Inscrito no canal: {channel}")
             return self._thread
         except Exception as e:

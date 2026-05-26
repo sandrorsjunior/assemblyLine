@@ -1,0 +1,191 @@
+.
+├── assembly.factoryio
+├── docker-compose.yml
+├── main.py
+├── pyproject.toml
+├── README.md
+├── settings.json
+├── sources
+│   ├── Refatoração de Código para Automação - Google Gemini.pdf
+│   ├── snap7-iot-arm-1.4.2
+│   │   ├── build
+│   │   │   ├── bin
+│   │   │   │   ├── arm_v6-linux
+│   │   │   │   ├── arm_v7-linux
+│   │   │   │   │   └── libsnap7.so
+│   │   │   │   ├── arm_v7_x64-linux
+│   │   │   │   └── README.txt
+│   │   │   ├── README.txt
+│   │   │   ├── temp
+│   │   │   │   ├── arm_v6
+│   │   │   │   ├── arm_v7
+│   │   │   │   ├── arm_v7_x64
+│   │   │   │   └── README.txt
+│   │   │   └── unix
+│   │   │       ├── arm_v6_linux.mk
+│   │   │       ├── arm_v7_linux.mk
+│   │   │       ├── arm_v7_x64_linux.mk
+│   │   │       ├── common.mk
+│   │   │       └── readme.txt
+│   │   ├── examples
+│   │   │   ├── cpp
+│   │   │   │   ├── apartner.cpp
+│   │   │   │   ├── arm_v6-linux
+│   │   │   │   │   └── makefile
+│   │   │   │   ├── arm_v7-linux
+│   │   │   │   │   ├── apartner
+│   │   │   │   │   ├── client
+│   │   │   │   │   ├── makefile
+│   │   │   │   │   ├── ppartner
+│   │   │   │   │   ├── README.txt
+│   │   │   │   │   ├── server
+│   │   │   │   │   └── srv_resourceless
+│   │   │   │   ├── client.cpp
+│   │   │   │   ├── ppartner.cpp
+│   │   │   │   ├── server.cpp
+│   │   │   │   ├── server_v10.cpp
+│   │   │   │   ├── snap7.cpp
+│   │   │   │   ├── snap7.h
+│   │   │   │   └── srv_resourceless.cpp
+│   │   │   └── plain-c
+│   │   │       ├── apartner.c
+│   │   │       ├── arm_v6-linux
+│   │   │       │   └── makefile
+│   │   │       ├── arm_v7-linux
+│   │   │       │   ├── apartner
+│   │   │       │   ├── client
+│   │   │       │   ├── makefile
+│   │   │       │   ├── ppartner
+│   │   │       │   ├── server
+│   │   │       │   └── srv_resourceless
+│   │   │       ├── client.c
+│   │   │       ├── ppartner.c
+│   │   │       ├── server.c
+│   │   │       ├── snap7.h
+│   │   │       └── srv_resourceless.c
+│   │   ├── gpl.txt
+│   │   ├── lgpl-3.0.txt
+│   │   ├── readme.txt
+│   │   ├── release
+│   │   │   └── Linux
+│   │   │       ├── arm_v6
+│   │   │       ├── arm_v7
+│   │   │       └── arm_v7_x64
+│   │   └── src
+│   │       ├── core
+│   │       │   ├── s7_client.cpp
+│   │       │   ├── s7_client.h
+│   │       │   ├── s7_firmware.h
+│   │       │   ├── s7_isotcp.cpp
+│   │       │   ├── s7_isotcp.h
+│   │       │   ├── s7_micro_client.cpp
+│   │       │   ├── s7_micro_client.h
+│   │       │   ├── s7_partner.cpp
+│   │       │   ├── s7_partner.h
+│   │       │   ├── s7_peer.cpp
+│   │       │   ├── s7_peer.h
+│   │       │   ├── s7_server.cpp
+│   │       │   ├── s7_server.h
+│   │       │   ├── s7_text.cpp
+│   │       │   ├── s7_text.h
+│   │       │   └── s7_types.h
+│   │       ├── lib
+│   │       │   ├── snap7.def
+│   │       │   ├── snap7_libmain.cpp
+│   │       │   └── snap7_libmain.h
+│   │       └── sys
+│   │           ├── snap_msgsock.cpp
+│   │           ├── snap_msgsock.h
+│   │           ├── snap_platform.h
+│   │           ├── snap_sysutils.cpp
+│   │           ├── snap_sysutils.h
+│   │           ├── snap_tcpsrvr.cpp
+│   │           ├── snap_tcpsrvr.h
+│   │           ├── snap_threads.cpp
+│   │           ├── snap_threads.h
+│   │           ├── sol_threads.h
+│   │           ├── unix_threads.h
+│   │           └── win_threads.h
+│   ├── snap7-iot-arm-1.4.2.tar.gz
+│   └── Tags_assembly_Siemens S7-1200_1500_2026-05-23-11-23-15.xml
+├── src
+│   ├── backend_api
+│   │   ├── api
+│   │   │   ├── __init__.py
+│   │   │   ├── routes.py
+│   │   │   └── websockets.py
+│   │   ├── core
+│   │   │   ├── config.py
+│   │   │   └── __init__.py
+│   │   ├── main.py
+│   │   ├── schemas
+│   │   │   ├── __init__.py
+│   │   │   └── plc.py
+│   │   ├── services
+│   │   │   ├── __init__.py
+│   │   │   └── redis_pubsub.py
+│   │   └── tests
+│   │       ├── conftest.py
+│   │       ├── __init__.py
+│   │       ├── __pycache__
+│   │       │   ├── conftest.cpython-312-pytest-9.0.3.pyc
+│   │       │   ├── __init__.cpython-312.pyc
+│   │       │   └── test_api.cpython-312-pytest-9.0.3.pyc
+│   │       └── test_api.py
+│   └── plc_worker
+│       ├── adapter
+│       │   ├── __init__.py
+│       │   ├── __pycache__
+│       │   │   ├── RedisAdapter.cpython-312.pyc
+│       │   │   └── SQLiteRepository.cpython-312.pyc
+│       │   ├── RedisAdapter.py
+│       │   ├── Snap7PlcClient.py
+│       │   └── SQLiteRepository.py
+│       ├── config.py
+│       ├── interfaces
+│       │   ├── IDatabaseRepository.py
+│       │   ├── IMessageBroker.py
+│       │   ├── __init__.py
+│       │   ├── IPlcClient.py
+│       │   └── __pycache__
+│       │       ├── IDatabaseRepository.cpython-312.pyc
+│       │       ├── IMessageBroker.cpython-312.pyc
+│       │       └── IPlcClient.cpython-312.pyc
+│       ├── main.py
+│       ├── Models
+│       │   ├── __init__.py
+│       │   ├── PlcModel.py
+│       │   └── __pycache__
+│       │       └── PlcModel.cpython-312.pyc
+│       ├── __pycache__
+│       │   └── config.cpython-312.pyc
+│       ├── services
+│       │   ├── CommandListener.py
+│       │   ├── DataCollectorService.py
+│       │   ├── __init__.py
+│       │   └── __pycache__
+│       │       ├── CommandListener.cpython-312.pyc
+│       │       └── DataCollectorService.cpython-312.pyc
+│       ├── tests
+│       │   ├── conftest.py
+│       │   ├── __init__.py
+│       │   ├── __pycache__
+│       │   │   ├── conftest.cpython-312-pytest-9.0.3.pyc
+│       │   │   ├── test.cpython-312-pytest-9.0.3.pyc
+│       │   │   ├── test_models.cpython-312-pytest-9.0.3.pyc
+│       │   │   ├── test_redis.cpython-312-pytest-9.0.3.pyc
+│       │   │   ├── test_repository.cpython-312-pytest-9.0.3.pyc
+│       │   │   └── test_services.cpython-312-pytest-9.0.3.pyc
+│       │   ├── test_models.py
+│       │   ├── test_redis.py
+│       │   ├── test_repository.py
+│       │   └── test_services.py
+│       └── util
+│           ├── __init__.py
+│           ├── __pycache__
+│           │   └── tagFactory.cpython-312.pyc
+│           └── tagFactory.py
+├── tree.txt
+└── uv.lock
+
+51 directories, 138 files

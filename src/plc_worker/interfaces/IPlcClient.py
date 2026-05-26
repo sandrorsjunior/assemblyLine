@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Optional, Any
 
-from plc_worker.Models.PlcModel import Tag
+from src.plc_worker.Models.PlcModel import Tag
 
 
 class IPlcClient(ABC):

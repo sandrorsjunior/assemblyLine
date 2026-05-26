@@ -1,7 +1,7 @@
 import logging
 from typing import List
-from plc_worker.interfaces.IPlcClient import IPlcClient
-from plc_worker.Models.PlcModel import Tag
+from src.plc_worker.interfaces.IPlcClient import IPlcClient
+from src.plc_worker.Models.PlcModel import Tag
 
 class CommandListener:
     """Serviço responsável por traduzir mensagens Web em comandos PLC."""
@@ -31,8 +31,10 @@ class CommandListener:
 
         # Executa a escrita no CLP físico!
         sucesso = self.plc_client.write_tag(tag_config, value)
+        value_read = self.plc_client.read_tag(tag_config)
         
         if sucesso:
             self._logger.info(f"⚙️ COMANDO EXECUTADO: {tag_name} = {value}")
+            self._logger.info(f"🔍 VALOR LIDO APÓS ESCRITA: {tag_name} = {value_read}")
         else:
             self._logger.error(f"❌ Falha ao escrever {value} na tag {tag_name}")
