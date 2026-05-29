@@ -59,7 +59,6 @@ class DataCollectorService:
             if valor is not None:
                 # 1. Salva no payload do Redis
                 telemetry_payload["tags"][tag.nome] = valor
-                
                 # 2. Salva no banco SQLite
                 tag_value = TagValue(tag_nome=tag.nome, valor=valor, tipo=tag.tipo)
                 if self.repository.save_tag_value(tag_value):
