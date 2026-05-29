@@ -15,6 +15,11 @@ class Tag:
     endereco: Optional[int] = None
     tamanho: Optional[int] = None
 
+    def __str__(self):
+        return (f"Tag(nome={self.nome}, tipo={self.tipo}, area={hex(self.area)}, "
+                f"db={self.db}, byte={self.byte}, bit={self.bit}, "
+                f"endereco={self.endereco}, tamanho={self.tamanho})")
+
 @dataclass
 class TagValue:
     """Representa uma leitura/escrita de uma tag no tempo."""
