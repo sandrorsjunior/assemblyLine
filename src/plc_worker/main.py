@@ -79,8 +79,8 @@ def get_configured_tags() -> list[Tag]:
         
         # ===== SAÍDAS (ATUADORES) =====
 
-        Tag('Display_Lids_Counter', 'dint', AREA_PA, byte=100, bit=0),
-        Tag('Display_Bases_Counter', 'dint', AREA_PA, byte=104, bit=0),
+        Tag('Display_Lids_Counter', 'dint', AREA_PA, endereco=100, tamanho=4),
+        Tag('Display_Bases_Counter', 'dint', AREA_PA, endereco=104, tamanho=4),
 
         # Atuadores Bases
         Tag('Act_Bases_Produce_Lids', 'bool', AREA_PA, byte=0, bit=0),
@@ -104,9 +104,6 @@ def get_configured_tags() -> list[Tag]:
         Tag('Act_Lids_Raw_Conv', 'bool', AREA_PA, byte=2, bit=0),
         Tag('Act_Remover', 'bool', AREA_PA, byte=2, bit=1),
         
-        # ===== CONTADORES (DInt - Double Integer) =====
-        Tag('Display_Lids_Counter', 'dint', AREA_PA, endereco=100, tamanho=4),
-        Tag('Display_Bases_Counter', 'dint', AREA_PA, endereco=104, tamanho=4),
 
         # ===== MEMÓRIAS DE COMANDO WEB (Merkers) =====
         Tag('on_off', 'bool', AREA_MK, byte=0, bit=1),
