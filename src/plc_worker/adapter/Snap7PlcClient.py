@@ -4,6 +4,7 @@ import threading
 from typing import Optional, Any
 from src.plc_worker.interfaces.IPlcClient import IPlcClient
 from src.plc_worker.Models.PlcModel import Tag
+from snap7.type import Areas
 
 class Snap7PlcClient(IPlcClient):
     """
@@ -26,29 +27,7 @@ class Snap7PlcClient(IPlcClient):
         Converte o inteiro (ex: 131) para o Enum oficial do snap7 (Areas.MK).
         Busca dinamicamente o módulo correto dependendo da versão da biblioteca.
         """
-        try:
-            # Tenta na estrutura de versões mais recentes (v1.4+)
-            from snap7.types import Areas
-            return Areas(area_int)
-        except ImportError:
-            pass
-            
-        try:
-            # Tenta na estrutura de versões intermediárias (v1.3)
-            from snap7.type import Areas
-            return Areas(area_int)
-        except ImportError:
-            pass
-            
-        try:
-            # Tenta na estrutura das versões antigas (v1.2-)
-            from snap7.snap7types import Areas
-            return Areas(area_int)
-        except ImportError:
-            pass
-            
-        # Se nenhuma funcionar, devolve o inteiro original com segurança
-        return area_int
+        return Areas(area_int)
 
     def connect(self) -> bool:
         with self._lock:
@@ -87,7 +66,7 @@ class Snap7PlcClient(IPlcClient):
                     return bool((data[0] >> tag.bit) & 1)
                 
                 elif tag.tipo == 'dint':
-                    data = self.client.read_area(area_enum, db_number, tag.endereco, 4)
+                    data = self.client.read_area(area_enum, 0, 100, 4)
                     return int.from_bytes(data, byteorder='big', signed=True)
                 
                 else:
@@ -120,7 +99,7 @@ class Snap7PlcClient(IPlcClient):
                         data[0] = (data[0] | (1 << tag.bit)) & 255
                     else:
                         data[0] = (data[0] & ~(1 << tag.bit)) & 255
-                        
+                                            
                     self.client.write_area(area_enum, db_number, tag.byte, data)
                     self._logger.info(f"✅ Escrita física no PLC efetuada: {tag.nome} -> {is_true}")
                     return True
