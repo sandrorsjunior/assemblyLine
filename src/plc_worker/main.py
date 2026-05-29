@@ -46,8 +46,9 @@ def parse_area(area_str: str, default: int) -> int:
     return int(val, 16) if val.startswith('0x') else int(val)
 
 # Extrai e converte as áreas corretamente para números inteiros
-AREA_PA = parse_area(os.getenv('AREA_PA', '129'), 129)
-AREA_MK = parse_area(os.getenv('AREA_MK', '131'), 131)
+AREA_PA = int(os.getenv('AREA_PA'), 16)
+AREA_MK = int(os.getenv('AREA_MK'), 16)
+AREA_PE = int(os.getenv('AREA_PE'), 16)
 
 # =====================================================================
 # 2. DEFINIÇÃO DAS TAGS DO CLP
@@ -56,6 +57,9 @@ def get_configured_tags() -> list[Tag]:
     """Fábrica de configuração de Tags do CLP."""
     return [
         # ===== ENTRADAS (SENSORES) =====
+
+        Tag('camera_0_id', 'dint', AREA_PA, endereco=100, tamanho=4),
+
         # Sensores Bases
         Tag('Sen_Bases_At_Entry', 'bool', AREA_PA, byte=0, bit=0),
         Tag('Sen_Bases_At_Exit', 'bool', AREA_PA, byte=0, bit=1),
@@ -74,6 +78,10 @@ def get_configured_tags() -> list[Tag]:
         Tag('FactoryIO_Running', 'bool', AREA_PA, byte=0, bit=7),
         
         # ===== SAÍDAS (ATUADORES) =====
+
+        Tag('Display_Lids_Counter', 'dint', AREA_PA, byte=100, bit=0),
+        Tag('Display_Bases_Counter', 'dint', AREA_PA, byte=104, bit=0),
+
         # Atuadores Bases
         Tag('Act_Bases_Produce_Lids', 'bool', AREA_PA, byte=0, bit=0),
         Tag('Act_Bases_Reset', 'bool', AREA_PA, byte=0, bit=1),
@@ -101,7 +109,9 @@ def get_configured_tags() -> list[Tag]:
         Tag('Display_Bases_Counter', 'dint', AREA_PA, endereco=104, tamanho=4),
 
         # ===== MEMÓRIAS DE COMANDO WEB (Merkers) =====
-        Tag('web_control', 'bool', AREA_MK, byte=0, bit=1),
+        Tag('on_off', 'bool', AREA_MK, byte=0, bit=1),
+        Tag('part_type', 'dint', AREA_MK, endereco=108, tamanho=4),
+        Tag('quantite_part_type', 'dint', AREA_MK, endereco=112, tamanho=4),
     ]
 
 # =====================================================================
