@@ -66,13 +66,14 @@ class Snap7PlcClient(IPlcClient):
                     return bool((data[0] >> tag.bit) & 1)
                 
                 elif tag.tipo == 'dint':
-                    data = self.client.read_area(area_enum, 0, 100, 4)
+                    data = self.client.read_area(area_enum, db_number, tag.endereco, 4)
                     return int.from_bytes(data, byteorder='big', signed=True)
                 
                 else:
                     self._logger.warning(f"Tipo de leitura não suportado: {tag.tipo}")
                     return None
             except Exception as e:
+                print(tag)
                 self._logger.error(f"Erro ao ler tag {tag.nome}: {e}")
                 return None
 
