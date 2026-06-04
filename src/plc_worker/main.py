@@ -59,6 +59,7 @@ def get_configured_tags() -> list[Tag]:
         # ===== ENTRADAS (SENSORES) =====
 
         Tag('camera_0_id', 'dint', AREA_PA, endereco=100, tamanho=4),
+        Tag('camera_1_id', 'dint', AREA_PA, endereco=104, tamanho=4),
 
         # Sensores Bases
         Tag('Sen_Bases_At_Entry', 'bool', AREA_PA, byte=0, bit=0),
@@ -107,7 +108,8 @@ def get_configured_tags() -> list[Tag]:
 
         # ===== MEMÓRIAS DE COMANDO WEB (Merkers) =====
         Tag('on_off', 'bool', AREA_MK, byte=0, bit=1),
-        Tag('part_type', 'dint', AREA_MK, endereco=108, tamanho=4),
+        Tag('part_type_Lids', 'dint', AREA_MK, endereco=108, tamanho=4),
+        Tag('part_type_Bases', 'dint', AREA_MK, endereco=116, tamanho=4),
         Tag('quantite_part_type', 'dint', AREA_MK, endereco=112, tamanho=4),
     ]
 
