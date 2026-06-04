@@ -226,4 +226,4 @@ sources/
 # Bases de dados locais
 *.db
 *.sqlite3
-dados_plc.db
+dados_plc.dbdados_plc.db
