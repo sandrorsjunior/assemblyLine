@@ -175,9 +175,15 @@ Para configurar o ambiente de desenvolvimento localmente, recomendamos o uso do 
    ```
 ---
 
-## � Fluxo de Trabalho (Como Executar Resumo)
+## 🚀 Fluxo de Trabalho (Como Executar)
 1. Levantar serviços de Infra (Redis) e habilitar o PLCSIM (porta 102).
 2. Assegurar as variáveis locais no arquivo `.env` (Ex: `PLC_IP`, `REDIS_HOST`, `OLLAMA_MODEL`).
-3. Subir o `PLC_Worker` executando seu `main.py` (este ficará em escuta).
-4. Executar o FastAPI da `Backend_API` através de servidor uvicorn.
-5. Realizar testes via ferramentas como cURL ou Swagger UI integrado do FastAPI.
+3. Subir o `PLC_Worker` executando o módulo principal (este ficará em escuta):
+   ```bash
+   uv run python -m src.plc_worker.main
+   ```
+4. Executar o FastAPI da `Backend_API` através do servidor uvicorn (recomenda-se abrir outro terminal):
+   ```bash
+   uv run uvicorn src.backend_api.main:app --reload
+   ```
+5. Realizar testes via ferramentas como cURL ou Swagger UI integrado do FastAPI (acessando `http://localhost:8000/docs`).
