@@ -149,7 +149,33 @@ docker-compose up -d --build
 
 ---
 
-## 🚀 Fluxo de Trabalho (Como Executar Resumo)
+## 🛠️ Instalação e Setup Local (com `uv`)
+
+Para configurar o ambiente de desenvolvimento localmente, recomendamos o uso do **uv**, um gerenciador de pacotes e ambientes Python extremamente rápido escrito em Rust.
+
+**Passo a passo:**
+
+1. **Clonar o Repositório:**
+   ```bash
+   git clone <URL_DO_SEU_REPOSITORIO>
+   cd assemblyLine
+   ```
+
+2. **Instalar o `uv` (caso ainda não possua):**
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   # Ou via pip tradicional: pip install uv
+   ```
+
+3. **Criar o Ambiente Virtual e Instalar as Dependências:**
+   ```bash
+   uv venv
+   source .venv/bin/activate  # No Windows use: .venv\Scripts\activate
+   uv pip install -r requirements.txt
+   ```
+---
+
+## � Fluxo de Trabalho (Como Executar Resumo)
 1. Levantar serviços de Infra (Redis) e habilitar o PLCSIM (porta 102).
 2. Assegurar as variáveis locais no arquivo `.env` (Ex: `PLC_IP`, `REDIS_HOST`, `OLLAMA_MODEL`).
 3. Subir o `PLC_Worker` executando seu `main.py` (este ficará em escuta).
